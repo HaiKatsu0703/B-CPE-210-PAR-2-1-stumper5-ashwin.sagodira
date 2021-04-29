@@ -30,18 +30,6 @@ int player_two_win(char **map, int i, int t)
 
 int player_one_win(char **map, int i, int t)
 {
-    int count = 0;
-    //static int count = 0;
-    for (int a = 0; a <= 3; a++)
-        if (map[i][t] == X) {
-            count++;
-            printf("count = %d\n", count);
-    }
-    if (count == 3) {
-        printf("ok\n");
-        return 1;
-    }
-    count = 0;
     if (map[i][t] == X && map[i][t + 1] == X && map[i][t + 2] == X)
         return 1;
     if (map[i][t] == X && map[i + 1][t] == X && map[i + 2][t] == X)
