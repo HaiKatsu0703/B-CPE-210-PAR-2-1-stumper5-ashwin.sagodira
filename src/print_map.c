@@ -35,7 +35,7 @@ char **print_map(int size)
     char **map = malloc(sizeof(char *) * (size + length));
     int line = 0;
 
-    map[0] = malloc(sizeof(char) * (size + length));    
+    map[0] = malloc(sizeof(char) * (size + length));
     if (map[0] == NULL || map == NULL)
         return NULL;
     for (line = 1; line <= size; line++) {

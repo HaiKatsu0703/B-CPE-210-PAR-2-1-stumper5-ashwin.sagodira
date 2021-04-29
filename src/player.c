@@ -16,7 +16,7 @@ static char *getline_player_one(game_t *game)
     game->line_player_one = NULL;
     size_t size = 0;
     int len = 0;
-    
+
     if (getline(&game->line_player_one, &size, stdin) == -1) {
         free(game->line_player_one);
         return NULL;
@@ -26,7 +26,7 @@ static char *getline_player_one(game_t *game)
     len = my_strlen(game->line_player_one);
     if (game->line_player_one[len] == '\n')
         game->line_player_one[len] = '\0';
-        
+
     return game->line_player_one;
 }
 

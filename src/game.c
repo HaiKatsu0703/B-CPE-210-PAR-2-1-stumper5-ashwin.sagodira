@@ -27,36 +27,44 @@ void my_free_buffer(char **buffer)
     free(buffer);
 }
 
-static int map_biggest(char **map, int size, int i, int t)
+static int biggest_map(char **map, int size)
 {
-    /*if (player_one_win(map, i, t) == 1) {
-        printf("Player 1 won!\n");
-        my_free_buffer(map);
-        return 1;
+    int count_x = 0;
+    int count_o = 0;
+ 
+    for (int i = 0; map[i] != NULL; ++i) {
+        count_x = 0;
+        count_o = 0;
+        for (int t = 0; map[i][t] != '\0'; ++t) {
+            map[i][t] == X ? ++count_x: 0;
+            map[i][t] == O ? ++count_o: 0;
+        }
+        if (count_x == size) {
+            printf("Player 1 won!\n");
+            exit(0);
+        }
+        if (count_o == size) {
+            printf("Player 2 won!\n");
+            exit(0);
+        }
     }
-    if (player_two_win(map, i, t) == 2) {
-        printf("Player 2 won!\n");
-        my_free_buffer(map);
-        return 2;
-        }*/
-    
 }
 
 static int check_win(char **map, int size)
 {
-    for (int i = 0; map[i] != NULL; ++i)
-        for (int t = 0; map[i][t] != '\0'; t++) {
-             if (player_one_win(map, i, t) == 1) {
+    for (int i = 0; map[i] != NULL; ++i) {
+        for (int t = 0; map[i][t] != '\0'; ++t) {
+            if (size <= 3 && player_one_win(map, i, t) == 1) {
                 printf("Player 1 won!\n");
                 return 1;
             }
-            if (player_two_win(map, i, t) == 2) {
+            if (size <= 3 && player_two_win(map, i, t) == 2) {
                 printf("Player 2 won!\n");
                 return 2;
             }
-            //is_winner(map, size, i, t) == 1 ? exit(0): 0;
-            //is_winner(map, size, i, t) == 2 ? exit(0): 0;
+            size > 3 ? biggest_map(map, size): 0;
         }
+    }
     return good;
 }
 

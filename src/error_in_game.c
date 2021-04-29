@@ -15,7 +15,7 @@
 int is_good_value(game_t *game, int size)
 {
     char **buffer = str_to_array(game->line_player_one, ',');
-    
+
     if ((atoi(buffer[0]) >= 0 && atoi(buffer[0]) < size)
         && (atoi(buffer[1]) >= 0 && atoi(buffer[1]) < size)) {
         if (game->next_turn_is_ok == 0) {

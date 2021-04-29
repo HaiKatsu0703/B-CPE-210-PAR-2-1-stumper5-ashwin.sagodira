@@ -24,7 +24,7 @@ int player_two_win(char **map, int i, int t)
     if (map[i][t] == O && map[i + 1][t + 1] == O
         && map[i + 2][t + 2] == O)
         return 2;
-    
+
     return good;
 }
 
