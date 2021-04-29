@@ -10,19 +10,13 @@
 #include <string.h>
 #include <stdlib.h>
 
-char *my_strcat(char *dest, char *src)
+int my_strlen(char const *str)
 {
-    char *str = malloc(sizeof(char) * (strlen(dest) + strlen(src)) + mal);
     int i = 0;
 
-    for (i = 0; dest[i] != '\0'; i++)
-        str[i] = dest[i];
+    for (i = 0; str[i] != '\0'; ++i);
 
-    for (int t = 0; src[t] != '\0'; t++, i++)
-        str[i] = src[t];
-    str[i] = '\0';
-
-    return str;
+    return i;
 }
 
 char **str_to_array(char *str, char del)

@@ -1,19 +1,23 @@
 /*
 ** EPITECH PROJECT, 2020
-** duo stumper 5
+** duo stumper
 ** File description:
-** stumper.h
+** struct
 */
 
-#ifndef STUMPER_H_
-# define STUMPER_H_
+#ifndef STRUCT_H_
+# define STRUCT_H_
 
-#include "struct.h"
+/* Structure */
 
-/* Struct */
+typedef struct game_s
+{
+    char *line_player_one;
+    char *line_player_two;
+    int next_turn_is_ok;
+    char X;
+    char O;
+}game_t;
 
-typedef struct struct_s {
-    char **buffer;
-}struct_t;
 
-#endif /* STRUCT.H */
+#endif

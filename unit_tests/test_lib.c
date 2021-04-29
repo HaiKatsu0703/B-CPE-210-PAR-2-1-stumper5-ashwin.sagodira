@@ -16,13 +16,11 @@ void redirect_all_std(void)
     cr_redirect_stderr();
 }
 
-Test(my_strcat, display_str, .init = redirect_all_std)
+Test(my_strlen, display_int, .init = redirect_all_std)
 {
-    char *str = "World !\n";
-    char *dest = "Hello ";
+    char str[] = "Hello World !";
 
-    write(1, my_strcat(dest, str), strlen(my_strcat(dest, str)));
-    cr_assert_stdout_eq_str("Hello World !\n");
+    cr_assert_eq(my_strlen(str), strlen(str));
 }
 
 Test(str_to_array, display_char, .init = redirect_all_std)

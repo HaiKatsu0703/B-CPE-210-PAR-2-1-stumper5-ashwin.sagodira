@@ -6,8 +6,8 @@
 ##
 
 SRC     =	src/main.c	\
-			src/my_lib.c	\
-			src/function.c
+		src/my_lib.c	\
+		src/player.c
 
 SRC_TEST	=	unit_tests/test_lib.c \
 				src/my_lib.c	\
