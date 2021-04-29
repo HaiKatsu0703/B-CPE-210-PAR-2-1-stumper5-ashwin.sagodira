@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-void *print_bottom_map(int size, int line, char **map)
+static void *print_border_map(int size, int line, char **map)
 {
     for (int i = 1; i <= size; i++)
         map[0][i] = '-';
@@ -48,7 +48,7 @@ char **print_map(int size)
         map[line][size + 1] = '|';
         map[line][size + 2] = '\0';
     }
-    if (print_bottom_map(size, line, map) == NULL)
+    if (print_border_map(size, line, map) == NULL)
         return NULL;
     return map;
 }
