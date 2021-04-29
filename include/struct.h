@@ -15,8 +15,6 @@ typedef struct game_s
     char *line_player_one;
     char *line_player_two;
     int next_turn_is_ok;
-    char X;
-    char O;
 }game_t;
 
 
