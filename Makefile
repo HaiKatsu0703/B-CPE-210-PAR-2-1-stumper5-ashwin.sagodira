@@ -7,20 +7,24 @@
 
 SRC     =	src/main.c	\
 		src/my_lib.c	\
-		src/player.c
+		src/game.c	\
+		src/player.c	\
+		src/print_map.c	\
+		src/win_condition.c	\
+		src/error_in_game.c
 
 SRC_TEST	=	unit_tests/test_lib.c \
-				src/my_lib.c	\
+			src/my_lib.c	\
 
 RM	=	rm -f
 
 OBJ	=	$(SRC:.c=.o)
 
-CFLAGS	+=	-I./include/ -L./ -Wall -Wextra
+CFLAGS	+=	-I./include/ -L./
 LDFLAGS	=	--coverage -lcriterion
 
 
-NAME	=	binary	\
+NAME	=	tictactoe	\
 
 TEST_NAME	=	unitest
 

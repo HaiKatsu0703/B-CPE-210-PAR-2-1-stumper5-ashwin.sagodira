@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2020
-** duo stumper 5
+** duo stumper
 ** File description:
 ** my.h
 */
@@ -8,12 +8,8 @@
 #ifndef MY_H_
 # define MY_H_
 
-#include "struct.h"
-#include <unistd.h>
-
-/* My lib */
-
-char *my_strcat(char *dest, char *src);
+/* My lib prototypes */
+int my_strlen(char const *str);
 char **str_to_array(char *str, char del);
 
-#endif /* MY.H */
+#endif

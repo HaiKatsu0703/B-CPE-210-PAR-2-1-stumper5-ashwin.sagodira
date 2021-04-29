@@ -11,7 +11,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-char *getline_player_one(game_t *game)
+static char *getline_player_one(game_t *game)
 {
     game->line_player_one = NULL;
     size_t size = 0;
@@ -35,13 +35,13 @@ int player_one(game_t *game, char **map, int size)
     printf("Player 1> ");
     if (getline_player_one(game) == NULL)
         return error;
-    if (player_one_turn(game, map, size) == 1);
+    if (player_one_turn(game, map, size) == error);
     print(map);
 
     return good;
 }
 
-char *getline_player_two(game_t *game)
+static char *getline_player_two(game_t *game)
 {
     game->line_player_two = NULL;
     size_t size = 0;
