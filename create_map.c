@@ -8,15 +8,6 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-void print_map(char **map, int size)
-{
-    for (int i = 0; i != size + 2; ++i) {
-	printf(map[i]);
-	printf("\n");
-	free(map[i]);
-    }
-}
-
 char **middle(char **map, int count, int size)
 {
     int pos = 0;
